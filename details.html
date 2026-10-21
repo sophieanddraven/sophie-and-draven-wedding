@@ -1,244 +1,226 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Wedding Details | Sophie & Draven</title>
-
-  <link rel="stylesheet" href="pages.css">
+  <meta name="description" content="Wedding day details for Sophie and Draven's December 9, 2028 celebration in Great Falls, Montana.">
+  <title>Wedding Details | Sophie &amp; Draven</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages.css?v=8">
+  <style>
+    /* Wedding Details page only */
+    .wedding-details-page { background:#f7f4ed; color:#203b33; }
+    .wd-hero { background:#203b33; color:#f7f4ed; padding:95px 24px 100px; text-align:center; }
+    .wd-kicker { margin:0; color:#9d5d70; font:600 11px/1.6 'DM Sans',sans-serif; letter-spacing:2.6px; text-transform:uppercase; }
+    .wd-hero .wd-kicker { color:#d8aab5; }
+    .wd-hero h1 { margin:17px auto; color:#f7f4ed; font:500 clamp(58px,9vw,98px)/1 'Cormorant Garamond',serif; }
+    .wd-hero-subtitle { max-width:540px; margin:0 auto; color:#e8e9e4; font:400 15px/1.85 'DM Sans',sans-serif; }
+    .wd-wrap { width:min(1100px,calc(100% - 40px)); margin:auto; }
+    .wd-intro { padding:85px 0 65px; max-width:680px; text-align:center; }
+    .wedding-details-page h2 { color:#203b33; font:500 clamp(40px,6vw,58px)/1.1 'Cormorant Garamond',serif; margin:13px 0 22px; }
+    .wd-intro p:not(.wd-kicker), .wd-section-subtitle { color:#63746b; font:400 15px/1.9 'DM Sans',sans-serif; }
+    .wd-ornament { display:block; margin:26px auto 0; color:#a9687b; font-size:23px; }
+    .wd-section { padding:45px 0 80px; }
+    .wd-section-head { text-align:center; max-width:670px; margin:0 auto 38px; }
+    .wd-venue { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid #d8ded6; background:#fff; border-radius:6px; overflow:hidden; }
+    .wd-venue-panel { padding:54px 34px; text-align:center; }
+    .wd-venue-panel + .wd-venue-panel { border-left:1px solid #d8ded6; background:#edf1eb; }
+    .wd-panel-icon { font-size:28px; color:#a9687b; display:block; margin-bottom:17px; }
+    .wd-venue h3 { color:#203b33; font:500 clamp(30px,4vw,39px)/1.2 'Cormorant Garamond',serif; margin:14px 0; }
+    .wd-venue p:not(.wd-kicker) { font:400 14px/1.8 'DM Sans',sans-serif; color:#64736c; margin:6px 0; }
+    .wd-button { display:inline-block; background:#203b33; color:#fff !important; padding:13px 25px; margin-top:22px; border-radius:3px; text-decoration:none; font:500 12px/1.4 'DM Sans',sans-serif; letter-spacing:1px; }
+    .wd-button:hover { background:#36564f; }
+    .wd-schedule { background:#e9eee7; padding:80px 0 85px; }
+    .wd-timeline { max-width:760px; margin:0 auto; }
+    .wd-event { display:grid; grid-template-columns:58px 1fr; gap:20px; position:relative; padding:0 0 38px; }
+    .wd-event:not(:last-child)::before { content:''; position:absolute; left:27px; top:49px; bottom:0; width:1px; background:#b7c8bb; }
+    .wd-event:last-child { padding-bottom:0; }
+    .wd-event-symbol { width:55px; height:55px; display:grid; place-items:center; border:1px solid #bacbc0; border-radius:50%; background:#f7f4ed; color:#a9687b; font-size:24px; }
+    .wd-event h3 { margin:2px 0 8px; font:500 30px/1.15 'Cormorant Garamond',serif; color:#203b33; }
+    .wd-event p { margin:0; color:#64736c; font:400 14px/1.85 'DM Sans',sans-serif; }
+    .wd-dress { padding:90px 0; }
+    .wd-dress-card { background:#fff; border:1px solid #dedfd7; border-radius:6px; padding:60px 30px; text-align:center; max-width:800px; margin:auto; }
+    .wd-dress-card p:not(.wd-kicker) { max-width:560px; margin:0 auto 14px; color:#64736c; font:400 15px/1.9 'DM Sans',sans-serif; }
+    .wd-dress-card .wd-note { font-size:13px !important; }
+    .wd-extra { padding:0 0 95px; }
+    .wd-extra-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+    .wd-extra-card { background:#fff; border:1px solid #d8ded6; border-radius:6px; padding:35px 27px; text-align:center; }
+    .wd-extra-icon { display:block; color:#a9687b; font-size:26px; margin-bottom:14px; }
+    .wd-extra-card h3 { margin:0 0 12px; font:500 29px/1.2 'Cormorant Garamond',serif; color:#203b33; }
+    .wd-extra-card p { color:#64736c; font:400 14px/1.8 'DM Sans',sans-serif; margin:0 0 18px; }
+    .wd-extra-card a { color:#203b33; font:600 11px/1.5 'DM Sans',sans-serif; letter-spacing:1px; text-decoration:underline; text-underline-offset:4px; }
+    .wd-end { text-align:center; padding:0 0 85px; }
+    .wd-end p { color:#64736c; font:400 15px/1.9 'DM Sans',sans-serif; }
+    .wd-end .wd-signature { color:#874452; font:italic 27px/1.3 'Cormorant Garamond',serif; margin-top:15px; }
+    @media(max-width:750px) {
+      .wd-hero { padding:72px 20px 78px; }
+      .wd-intro { padding:65px 0 35px; }
+      .wd-section { padding:35px 0 65px; }
+      .wd-venue { grid-template-columns:1fr; }
+      .wd-venue-panel { padding:40px 22px; }
+      .wd-venue-panel + .wd-venue-panel { border-left:0; border-top:1px solid #d8ded6; }
+      .wd-schedule { padding:65px 0; }
+      .wd-dress { padding:65px 0; }
+      .wd-dress-card { padding:45px 22px; }
+      .wd-extra-grid { grid-template-columns:1fr; gap:15px; }
+      .wd-extra { padding-bottom:65px; }
+      .wd-end { padding-bottom:65px; }
+    }
+  </style>
 </head>
-
 <body>
-
-  <!-- WEDDING DETAILS HEADER -->
-  <header class="details-page-hero">
-
-    <nav class="details-page-nav">
-      <a href="index.html" class="details-page-logo">
-        Sophie & Draven
-      </a>
-
-      <div class="details-page-links">
-        <a href="index.html">Home</a>
+  <header>
+    <nav>
+      <a href="index.html">S &amp; D</a>
+      <div>
         <a href="story.html">Our Story</a>
+        <a href="details.html" aria-current="page">Wedding</a>
         <a href="travel.html">Travel</a>
+        <a href="photos.html">Photos</a>
         <a href="registry.html">Registry</a>
         <a href="rsvp.html">RSVP</a>
       </div>
     </nav>
-
-    <div class="details-page-heading">
-      <p class="eyebrow">THE CELEBRATION</p>
-      <h1>Wedding Details</h1>
-      <div class="details-page-flourish">✧ ❄ ✧</div>
-      <p>December 9, 2028 · Great Falls, Montana</p>
-    </div>
-
   </header>
 
-  <main>
+  <main class="wedding-details-page">
+    <section class="wd-hero">
+      <p class="wd-kicker">Sophie &amp; Draven · December 9, 2028</p>
+      <h1>The Wedding Day</h1>
+      <p class="wd-hero-subtitle">All the little details for our winter celebration in Great Falls, Montana.</p>
+    </section>
 
-    <!-- INTRODUCTION -->
-    <section class="details-page-intro">
-      <p class="eyebrow">A WINTER CELEBRATION</p>
-
+    <section class="wd-wrap wd-intro">
+      <p class="wd-kicker">A Winter Celebration</p>
       <h2>A Day to Remember</h2>
-
-      <p>
-        We are so excited to celebrate this special chapter
-        with the people we love most. Here you'll find
-        everything you need to know about our wedding day.
-      </p>
-
-      <div class="details-page-ornament">❄</div>
+      <p>We are so excited to celebrate this special chapter with the people we love most. Here you'll find everything you need to know about our wedding day.</p>
+      <span class="wd-ornament" aria-hidden="true">✧ ❄ ✧</span>
     </section>
 
-    <!-- DATE & LOCATION -->
-    <section class="details-page-venue">
-
-      <div class="details-page-section-heading">
-        <p class="eyebrow">WHEN & WHERE</p>
-        <h2>The Celebration</h2>
+    <section class="wd-wrap wd-section" aria-labelledby="wd-venue-heading">
+      <div class="wd-section-head">
+        <p class="wd-kicker">When &amp; Where</p>
+        <h2 id="wd-venue-heading">The Celebration</h2>
       </div>
-
-      <div class="details-page-venue-card">
-
-        <div class="details-page-icon">✧</div>
-
-        <p class="eyebrow">OUR PLANNED WEDDING DATE</p>
-
-        <h3>Saturday, December 9, 2028</h3>
-
-        <div class="details-page-line"></div>
-
-        <p class="eyebrow">OUR PLANNED VENUE</p>
-
-        <h3>Rendezvous at Four Ten</h3>
-
-        <p>410 Central Avenue</p>
-        <p>Great Falls, Montana</p>
-
-        <a
-          href="https://www.google.com/maps/search/?api=1&query=410+Central+Avenue+Great+Falls+Montana"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="details-page-button"
-        >
-          VIEW LOCATION ↗
-        </a>
-
-        <p class="details-page-note">
-          Final wedding arrangements and timing
-          will be shared once confirmed.
-        </p>
-
+      <div class="wd-venue">
+        <div class="wd-venue-panel">
+          <span class="wd-panel-icon" aria-hidden="true">♡</span>
+          <p class="wd-kicker">Our Wedding Date</p>
+          <h3>Saturday, December 9, 2028</h3>
+          <p>We can't wait to celebrate with you.</p>
+        </div>
+        <div class="wd-venue-panel">
+          <span class="wd-panel-icon" aria-hidden="true">✧</span>
+          <p class="wd-kicker">Our Planned Venue</p>
+          <h3>Rendezvous at Four Ten</h3>
+          <p>410 Central Avenue</p>
+          <p>Great Falls, Montana</p>
+          <a class="wd-button" href="https://www.google.com/maps/search/?api=1&amp;query=410+Central+Avenue+Great+Falls+Montana" target="_blank" rel="noopener noreferrer">VIEW LOCATION ↗</a>
+        </div>
       </div>
     </section>
 
-    <!-- WEDDING DAY TIMELINE -->
-    <section class="details-page-schedule">
-
-      <div class="details-page-section-heading">
-        <p class="eyebrow">THE ORDER OF EVENTS</p>
-        <h2>Our Wedding Day</h2>
-        <p>
-          A little preview of what's to come.
-          Exact times will be announced closer to the wedding.
-        </p>
-      </div>
-
-      <div class="details-page-timeline">
-
-        <div class="details-page-event">
-          <span class="details-page-event-symbol">❄</span>
-          <div>
-            <h3>The Ceremony</h3>
-            <p>
-              The moment we say "I do."
-              Ceremony time and details coming soon.
-            </p>
+    <section class="wd-schedule" aria-labelledby="wd-schedule-heading">
+      <div class="wd-wrap">
+        <div class="wd-section-head">
+          <p class="wd-kicker">The Order of Events</p>
+          <h2 id="wd-schedule-heading">Our Wedding Day</h2>
+          <p class="wd-section-subtitle">A little preview of the celebration. Exact times will be shared closer to the wedding.</p>
+        </div>
+        <div class="wd-timeline">
+          <div class="wd-event">
+            <span class="wd-event-symbol" aria-hidden="true">♡</span>
+            <div><h3>The Ceremony</h3><p>The moment we say “I do,” surrounded by our favorite people.</p></div>
+          </div>
+          <div class="wd-event">
+            <span class="wd-event-symbol" aria-hidden="true">✧</span>
+            <div><h3>Cocktail Hour</h3><p>A chance to mingle, celebrate, and enjoy the beginning of the evening.</p></div>
+          </div>
+          <div class="wd-event">
+            <span class="wd-event-symbol" aria-hidden="true">❄</span>
+            <div><h3>Dinner &amp; Reception</h3><p>Good food, heartfelt moments, and a night of celebrating together.</p></div>
+          </div>
+          <div class="wd-event">
+            <span class="wd-event-symbol" aria-hidden="true">✧</span>
+            <div><h3>Music &amp; Dancing</h3><p>Our favorite people, our favorite songs, and memories we'll never forget.</p></div>
           </div>
         </div>
-
-        <div class="details-page-event">
-          <span class="details-page-event-symbol">✧</span>
-          <div>
-            <h3>Cocktail Hour</h3>
-            <p>
-              A chance to mingle, celebrate,
-              and enjoy the beginning of the evening.
-              Details coming soon.
-            </p>
-          </div>
-        </div>
-
-        <div class="details-page-event">
-          <span class="details-page-event-symbol">❄</span>
-          <div>
-            <h3>Dinner & Reception</h3>
-            <p>
-              Good food, heartfelt moments,
-              and a night of celebrating together.
-              Details coming soon.
-            </p>
-          </div>
-        </div>
-
-        <div class="details-page-event">
-          <span class="details-page-event-symbol">✧</span>
-          <div>
-            <h3>Music & Dancing</h3>
-            <p>
-              Our favorite people, our favorite songs,
-              and memories we'll never forget.
-            </p>
-          </div>
-        </div>
-
       </div>
     </section>
 
-    <!-- DRESS CODE -->
-    <section class="details-page-dress">
+    <section class="wd-wrap wd-dress" aria-labelledby="wd-dress-heading">
+      <div class="wd-dress-card">
+        
+<p class="eyebrow">WHAT TO WEAR</p>
 
-      <div class="details-page-dress-inner">
-        <p class="eyebrow">WHAT TO WEAR</p>
+<h2>Dress to Impress</h2>
 
-        <h2>Dress Code</h2>
+<div class="details-page-ornament">✧ ❄ ✧</div>
 
-        <div class="details-page-ornament">✧ ❄ ✧</div>
+<h3>Formal Attire Requested</h3>
 
-        <p>
-          Dress code details are coming soon.
-          We can't wait to celebrate with you
-          in beautiful winter style.
-        </p>
+<p>
+  We invite our guests to dress their very best
+  for our special day! Think elegant, classy,
+  and dressed for an occasion worth celebrating.
+  We would love to see everyone in their finest
+  attire as we gather for one of the most
+  important days of our lives.
+</p>
 
-        <p class="details-page-note">
-          December in Montana can be chilly,
-          so please plan for winter weather.
-        </p>
-      </div>
+<p class="details-page-note">
+  December in Montana can be chilly, so please
+  bring a warm coat and plan for winter weather.
+</p>
 
     </section>
 
-    <!-- MORE INFORMATION -->
-    <section class="details-page-extra">
-
-      <div class="details-page-section-heading">
-        <p class="eyebrow">GOOD TO KNOW</p>
-        <h2>A Few More Details</h2>
+    <section class="wd-wrap wd-extra" aria-labelledby="wd-extra-heading">
+      <div class="wd-section-head">
+        <p class="wd-kicker">Good to Know</p>
+        <h2 id="wd-extra-heading">A Few More Details</h2>
       </div>
-
-      <div class="details-page-extra-grid">
-
-        <div class="details-page-extra-card">
-          <span>❄</span>
+      <div class="wd-extra-grid">
+        <div class="wd-extra-card">
+          <span class="wd-extra-icon" aria-hidden="true">❄</span>
           <h3>Winter Weather</h3>
-          <p>
-            December in Great Falls can bring snow
-            and cold temperatures. Dress warmly
-            and allow extra travel time.
-          </p>
+          <p>December in Great Falls can bring snow and cold temperatures. Dress warmly and allow extra travel time.</p>
+          <a href="https://www.511mt.net/" target="_blank" rel="noopener noreferrer">ROAD CONDITIONS ↗</a>
         </div>
-
-        <div class="details-page-extra-card">
-          <span>✧</span>
-          <h3>Parking & Travel</h3>
-          <p>
-            Looking for accommodations or travel
-            information? Visit our Travel page.
-          </p>
+        <div class="wd-extra-card">
+          <span class="wd-extra-icon" aria-hidden="true">⌂</span>
+          <h3>Parking &amp; Travel</h3>
+          <p>Find hotel recommendations, travel tips, and some of our favorite Great Falls places on our Travel page.</p>
           <a href="travel.html">TRAVEL INFORMATION →</a>
         </div>
-
-        <div class="details-page-extra-card">
-          <span>♡</span>
+        <div class="wd-extra-card">
+          <span class="wd-extra-icon" aria-hidden="true">♡</span>
           <h3>RSVP Information</h3>
-          <p>
-            RSVP instructions and deadlines
-            will be shared once our plans are finalized.
-          </p>
+          <p>Visit our RSVP page for guest information and to submit your response.</p>
           <a href="rsvp.html">RSVP DETAILS →</a>
         </div>
-
       </div>
     </section>
 
+    <section class="wd-wrap wd-end">
+      <span class="wd-ornament" aria-hidden="true">♥</span>
+      <p>We can't wait to share this day with you.</p>
+      <p class="wd-signature">With love, Sophie &amp; Draven</p>
+    </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="details-page-footer">
-    <p class="details-page-footer-names">Sophie & Draven</p>
-    <p>December 9, 2028 · Great Falls, Montana</p>
-    <span>♡</span>
-    <a href="index.html">BACK TO HOME</a>
+  <footer class="rsvp-footer">
+    <div class="rsvp-footer-inner">
+      <div class="rsvp-footer-monogram">S <span>&amp;</span> D</div>
+      <div class="rsvp-footer-heart">♥</div>
+      <p class="rsvp-footer-date">DECEMBER 9, 2028</p>
+      <p class="rsvp-footer-location">Great Falls, Montana</p>
+      <a href="index.html" class="rsvp-footer-link">Back to Our Wedding Website</a>
+      <p class="rsvp-footer-bottom">Made with love, for the people we love.</p>
+    </div>
   </footer>
-
 </body>
 </html>
