@@ -3,76 +3,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Registry | Sophie & Draven</title>
-
+  <meta name="description" content="Wedding registry and gift funds for Sophie and Draven, December 9, 2028.">
+  <title>Registry | Sophie &amp; Draven</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="pages.css?v=7">
+  <style>
+    /* Registry page styles are scoped to avoid changing other pages. */
+    .registry-page { background: #f7f4ed; color: #203b33; }
+    .registry-page *, .registry-page *::before, .registry-page *::after { box-sizing: border-box; }
+    .registry-page .registry-hero { background: #203b33; color: #f7f4ed; text-align: center; padding: 94px 24px 102px; }
+    .registry-page .registry-hero-inner { max-width: 780px; margin: auto; }
+    .registry-page .registry-eyebrow { color: #d8aab5; font: 500 11px/1.5 'DM Sans', sans-serif; letter-spacing: 3px; text-transform: uppercase; margin: 0; }
+    .registry-page .registry-hero h1 { color: #f7f4ed; font: 500 clamp(64px, 9vw, 105px)/1 'Cormorant Garamond', Georgia, serif; margin: 18px 0 20px; }
+    .registry-page .registry-hero-subtitle { color: #e7e9e2; font: 400 15px/1.85 'DM Sans', sans-serif; margin: 0 auto; max-width: 550px; }
+    .registry-page .registry-main { max-width: 1120px; padding: 84px 24px 100px; margin: 0 auto; }
+    .registry-page .registry-introduction { max-width: 750px; margin: 0 auto 62px; text-align: center; }
+    .registry-page .registry-introduction .registry-eyebrow { color: #874452; }
+    .registry-page .registry-introduction h2 { color: #203b33; font: 500 clamp(43px, 6vw, 62px)/1.12 'Cormorant Garamond', Georgia, serif; margin: 14px 0 16px; }
+    .registry-page .registry-flourish { display: flex; align-items: center; justify-content: center; gap: 17px; color: #a66b7b; margin: 20px auto 27px; font-size: 20px; }
+    .registry-page .registry-flourish span:first-child, .registry-page .registry-flourish span:last-child { width: 55px; height: 1px; background: #d8aab5; }
+    .registry-page .registry-intro { color: #5b6a63; font: 400 15px/1.95 'DM Sans', sans-serif; margin: 0 auto 17px; max-width: 700px; }
+    .registry-page .fund-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0 auto 56px; }
+    .registry-page .fund-card { display: flex; flex-direction: column; align-items: center; text-align: center; background: #fffdf9; border: 1px solid #dedfd6; padding: 54px 35px 44px; min-height: 390px; border-radius: 5px; }
+    .registry-page .fund-icon { color: #a66b7b; font-size: 38px; line-height: 1; margin-bottom: 22px; }
+    .registry-page .fund-label { color: #874452; font: 500 10px/1.5 'DM Sans', sans-serif; letter-spacing: 2.5px; margin: 0 0 10px; }
+    .registry-page .fund-card h3 { color: #203b33; font: 500 clamp(36px, 4vw, 47px)/1.1 'Cormorant Garamond', Georgia, serif; margin: 0 0 16px; }
+    .registry-page .fund-card > p:not(.fund-label) { color: #5b6a63; font: 400 14px/1.85 'DM Sans', sans-serif; max-width: 330px; margin: 0 0 28px; flex: 1; }
+    .registry-page .fund-button { display: inline-block; background: #203b33; border: 1px solid #203b33; color: #fffdf9; font: 500 12px/1.5 'DM Sans', sans-serif; letter-spacing: .4px; text-decoration: none; padding: 13px 24px; border-radius: 3px; transition: background .2s, transform .2s; }
+    .registry-page .fund-button:hover { background: #36564f; transform: translateY(-2px); }
+    .registry-page .fund-button:focus-visible, .registry-page a:focus-visible { outline: 3px solid #b77f90; outline-offset: 4px; }
+    .registry-page .in-person-gift { max-width: 820px; margin: 0 auto; padding: 39px 40px; background: #e9ede6; border: 1px solid #d9e0d6; border-radius: 5px; text-align: center; }
+    .registry-page .gift-icon { display: block; color: #a66b7b; font-size: 30px; margin-bottom: 10px; }
+    .registry-page .gift-title { color: #203b33; font: 500 36px/1.1 'Cormorant Garamond', Georgia, serif; margin: 0 0 10px; }
+    .registry-page .in-person-gift p:not(.gift-title) { color: #5b6a63; font: 400 14px/1.8 'DM Sans', sans-serif; max-width: 520px; margin: 0 auto; }
+    .registry-page .registry-bottom { text-align: center; padding-top: 65px; }
+    .registry-page .registry-bottom p { color: #5b6a63; font: italic 500 26px/1.5 'Cormorant Garamond', Georgia, serif; margin: 0 0 15px; }
+    .registry-page .registry-bottom span { color: #a66b7b; font-size: 21px; }
+    @media (max-width: 700px) {
+      .registry-page .registry-hero { padding: 72px 22px 78px; }
+      .registry-page .registry-main { padding: 65px 20px 75px; }
+      .registry-page .registry-introduction { margin-bottom: 40px; }
+      .registry-page .fund-cards { grid-template-columns: 1fr; gap: 18px; margin-bottom: 40px; }
+      .registry-page .fund-card { padding: 40px 24px; min-height: 0; }
+      .registry-page .fund-card > p:not(.fund-label) { flex: none; }
+      .registry-page .in-person-gift { padding: 35px 24px; }
+      .registry-page .registry-bottom { padding-top: 50px; }
+    }
+  </style>
 </head>
-
 <body>
-
 <header>
   <nav>
-    <a href="index.html">S & D</a>
-
+    <a href="index.html">S &amp; D</a>
     <div>
       <a href="story.html">Our Story</a>
       <a href="details.html">Wedding</a>
       <a href="travel.html">Travel</a>
       <a href="photos.html">Photos</a>
-      <a href="registry.html">Registry</a>
+      <a href="registry.html" aria-current="page">Registry</a>
       <a href="rsvp.html">RSVP</a>
     </div>
   </nav>
 </header>
-
-<main>
-
-<section class="page-hero">
-  <div class="page-hero-inner">
-    <div class="page-eyebrow">With love</div>
-
-    <h1 class="page-title">Registry</h1>
-
-    <p class="page-subtitle">
-      Your presence will always be the greatest gift.
-    </p>
+<main class="registry-page">
+  <section class="registry-hero" aria-labelledby="registry-page-title">
+    <div class="registry-hero-inner">
+      <p class="registry-eyebrow">Sophie &amp; Draven · December 9, 2028</p>
+      <h1 id="registry-page-title">Our Registry</h1>
+      <p class="registry-hero-subtitle">Your presence will always be the greatest gift.</p>
+    </div>
+  </section>
+  <div class="registry-main">
+    <section class="registry-introduction" aria-labelledby="registry-heading">
+      <p class="registry-eyebrow">Gifts &amp; Funds</p>
+      <h2 id="registry-heading">Our Next Chapter</h2>
+      <div class="registry-flourish" aria-hidden="true"><span></span><span>♥</span><span></span></div>
+      <p class="registry-intro">Your presence at our wedding means more to us than anything. We truly don't expect gifts, but for those who have asked, we've included a couple of options below.</p>
+      <p class="registry-intro">If you'd like to celebrate with a gift, you're welcome to contribute toward our future together or our honeymoon. And if you'd rather bring a card to the wedding, we'll have a place for cards there as well.</p>
+    </section>
+    <section class="fund-cards" aria-label="Our gift funds">
+      <div class="fund-card">
+        <div class="fund-icon" aria-hidden="true">♡</div>
+        <p class="fund-label">FOR OUR FUTURE</p>
+        <h3>Future Fund</h3>
+        <p>For those who would like to help us begin our next chapter together.</p>
+        <a class="fund-button" href="https://venmo.com/u/Sophie-no12" target="_blank" rel="noopener noreferrer">♡ View Future Fund</a>
+      </div>
+      <div class="fund-card">
+        <div class="fund-icon" aria-hidden="true">✈</div>
+        <p class="fund-label">FOR OUR ADVENTURE</p>
+        <h3>Honeymoon Fund</h3>
+        <p>For those who would like to help us make memories together.</p>
+        <a class="fund-button" href="https://venmo.com/u/Sophie-no12" target="_blank" rel="noopener noreferrer">✈ View Honeymoon Fund</a>
+      </div>
+    </section>
+    <section class="in-person-gift" aria-labelledby="card-heading">
+      <span class="gift-icon" aria-hidden="true">♡</span>
+      <h2 class="gift-title" id="card-heading">Bringing a Card?</h2>
+      <p>We'll have a card box at the wedding if you'd prefer to bring a card with you.</p>
+    </section>
+    <div class="registry-bottom">
+      <p>Most importantly, having you celebrate with us is the greatest gift of all.</p>
+      <span aria-hidden="true">♥</span>
+    </div>
   </div>
-</section>
-
-<section class="page-content">
-
-  <div class="registry-box">
-
-    <div class="registry-heart">♥</div>
-
-    <h2>A little something for our future.</h2>
-
-    <p>
-      As we begin this next chapter together, we are saving toward our future
-      and our honeymoon.
-    </p>
-
-    <p>
-      Registry information and links will be added here as we get closer to
-      the wedding.
-    </p>
-
-  </div>
-
-</section>
-
 </main>
-
-<footer>
-  <p>Sophie & Draven · December 9, 2028 · Great Falls, Montana</p>
+<footer class="rsvp-footer">
+  <div class="rsvp-footer-inner">
+    <div class="rsvp-footer-monogram">S <span>&amp;</span> D</div>
+    <div class="rsvp-footer-heart">♥</div>
+    <p class="rsvp-footer-date">DECEMBER 9, 2028</p>
+    <p class="rsvp-footer-location">Great Falls, Montana</p>
+    <a href="index.html" class="rsvp-footer-link">Back to Our Wedding Website</a>
+    <p class="rsvp-footer-bottom">Made with love, for the people we love.</p>
+  </div>
 </footer>
-
 </body>
 </html>
