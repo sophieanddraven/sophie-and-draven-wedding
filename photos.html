@@ -1,113 +1,386 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Our Photos | Sophie & Draven</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="pages.css?v=7">
+
+  <style>
+    /* PHOTOS PAGE ONLY */
+
+    .photos-page {
+      background: #f7f4ed;
+      color: #203b33;
+    }
+
+    .photos-hero {
+      background: #203b33;
+      color: #f7f4ed;
+      text-align: center;
+      padding: 100px 24px;
+    }
+
+    .photos-kicker {
+      font-family: "DM Sans", sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #a96777;
+    }
+
+    .photos-hero .photos-kicker {
+      color: #d8aab5;
+    }
+
+    .photos-hero h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(56px, 9vw, 100px);
+      font-weight: 500;
+      line-height: 1;
+      color: #f7f4ed;
+      margin: 24px auto;
+    }
+
+    .photos-hero p {
+      max-width: 540px;
+      margin: auto;
+      font-size: 15px;
+      line-height: 1.9;
+      color: #e4e5df;
+    }
+
+    .photos-content {
+      max-width: 1100px;
+      margin: auto;
+      padding: 90px 24px 100px;
+    }
+
+    .photos-intro {
+      max-width: 650px;
+      text-align: center;
+      margin: 0 auto 60px;
+    }
+
+    .photos-page h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(40px, 6vw, 58px);
+      font-weight: 500;
+      color: #203b33;
+      line-height: 1.1;
+      margin: 16px 0 20px;
+    }
+
+    .photos-intro p,
+    .photos-ending p {
+      color: #66716f;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    /* FUTURE PHOTO FRAMES */
+
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+
+    .photos-card:nth-child(2) {
+      margin-top: 65px;
+    }
+
+    .photos-frame {
+      aspect-ratio: 4 / 5;
+      background: #e6e9df;
+      border: 1px solid #d7d9cd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .photos-card:nth-child(2) .photos-frame {
+      background: #eadfdf;
+      border-color: #e0d2d2;
+    }
+
+    .photos-frame::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(32,59,51,.25);
+      pointer-events: none;
+    }
+
+    .photos-frame-inner {
+      text-align: center;
+      padding: 25px;
+    }
+
+    .photos-symbol {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 75px;
+      color: #7e9587;
+      margin-bottom: 18px;
+    }
+
+    .photos-card:nth-child(2) .photos-symbol {
+      color: #bd8e9b;
+    }
+
+    .photos-frame-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #516b5d;
+    }
+
+    .photos-caption {
+      text-align: center;
+      padding: 22px 8px;
+    }
+
+    .photos-caption h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 32px;
+      font-weight: 500;
+      color: #203b33;
+      margin: 0 0 8px;
+    }
+
+    .photos-caption p {
+      font-size: 13px;
+      color: #66716f;
+      margin: 0;
+    }
+
+    /* CLOSING MESSAGE */
+
+    .photos-ending {
+      max-width: 700px;
+      margin: 100px auto 0;
+      padding: 55px 25px;
+      text-align: center;
+      border-top: 1px solid #d8dcd3;
+      border-bottom: 1px solid #d8dcd3;
+    }
+
+    .photos-heart {
+      color: #a96777;
+      font-size: 25px;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .photos-signature {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 27px !important;
+      font-style: italic;
+      color: #874452 !important;
+      margin-top: 25px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      .photos-hero {
+        padding: 75px 22px;
+      }
+
+      .photos-content {
+        padding: 65px 20px 75px;
+      }
+
+      .photos-intro {
+        margin-bottom: 40px;
+      }
+
+      .photos-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        max-width: 480px;
+        margin: auto;
+      }
+
+      .photos-card:nth-child(2) {
+        margin-top: 0;
+      }
+
+      .photos-ending {
+        margin-top: 70px;
+        padding: 45px 15px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <header>
   <nav>
-   <a href="index.html" class="nav-logo">Sophie & Draven</a>
-
+    <a href="index.html">S & D</a>
     <div>
       <a href="story.html">Our Story</a>
       <a href="details.html">Wedding</a>
       <a href="travel.html">Travel</a>
-      <a href="photos.html">Photos</a>
+      <a href="photos.html" aria-current="page">Photos</a>
       <a href="registry.html">Registry</a>
       <a href="rsvp.html">RSVP</a>
     </div>
   </nav>
 </header>
 
-<main>
+<main class="photos-page">
 
-<section class="page-hero">
-  <div class="page-hero-inner">
-    <div class="page-eyebrow">Our memories</div>
+  <!-- HERO -->
 
-    <h1 class="page-title">Our Photos</h1>
+  <section class="photos-hero">
+    <div class="photos-kicker">
+      Sophie & Draven · Our Memories
+    </div>
 
-    <p class="page-subtitle">
-      A collection of the moments, adventures, and little pieces of life that
-      brought us here.
+    <h1>A Love Worth Capturing</h1>
+
+    <p>
+      Little moments, big adventures, and all
+      the memories still waiting to be made.
     </p>
+  </section>
+
+  <div class="photos-content">
+
+    <!-- INTRODUCTION -->
+
+    <section class="photos-intro">
+      <div class="photos-kicker">
+        The Two of Us
+      </div>
+
+      <h2>Our Story, in Photographs.</h2>
+
+      <p>
+        Some of our favorite memories haven't
+        been photographed yet. We're looking
+        forward to sharing more of our story
+        here as we make our way to
+        December 9, 2028.
+      </p>
+    </section>
+
+    <!-- PHOTO COLLECTIONS -->
+
+    <section class="photos-grid">
+
+      <div class="photos-card">
+        <div class="photos-frame">
+          <div class="photos-frame-inner">
+            <span class="photos-symbol">♡</span>
+            <span class="photos-frame-label">
+              Memories in the Making
+            </span>
+          </div>
+        </div>
+
+        <div class="photos-caption">
+          <h3>Our Engagement</h3>
+          <p>A little winter magic, coming soon.</p>
+        </div>
+      </div>
+
+      <div class="photos-card">
+        <div class="photos-frame">
+          <div class="photos-frame-inner">
+            <span class="photos-symbol">✧</span>
+            <span class="photos-frame-label">
+              The Moments Between
+            </span>
+          </div>
+        </div>
+
+        <div class="photos-caption">
+          <h3>Our Favorite Moments</h3>
+          <p>
+            Snapshots of our life together,
+            coming soon.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CLOSING MESSAGE -->
+
+    <section class="photos-ending">
+
+      <span class="photos-heart">♥</span>
+
+      <div class="photos-kicker">
+        The Best Is Yet to Come
+      </div>
+
+      <h2>More Memories Are on Their Way.</h2>
+
+      <p>
+        We're excited to fill this little
+        corner of our website with photographs,
+        adventures, and all the moments that
+        make our story ours.
+      </p>
+
+      <p>
+        Check back for more!
+      </p>
+
+      <p class="photos-signature">
+        With love, Sophie & Draven
+      </p>
+
+    </section>
+
   </div>
-</section>
-
-<section class="page-content">
-
-  <div class="photo-intro">
-
-    <div class="section-kicker">The two of us</div>
-
-    <h2 class="section-title">A life in little moments.</h2>
-
-    <p class="page-text">
-      From the beginning to now, these are some of the memories that mean the
-      most to us.
-    </p>
-
-  </div>
-
-  <div class="photo-gallery">
-
-    <div class="photo-item">
-      <div class="photo-placeholder">
-        Your photo here
-      </div>
-    </div>
-
-    <div class="photo-item">
-      <div class="photo-placeholder">
-        Your photo here
-      </div>
-    </div>
-
-    <div class="photo-item">
-      <div class="photo-placeholder">
-        Your photo here
-      </div>
-    </div>
-
-    <div class="photo-item">
-      <div class="photo-placeholder">
-        Your photo here
-      </div>
-    </div>
-
-    <div class="photo-item">
-      <div class="photo-placeholder">
-        Your photo here
-      </div>
-    </div>
-
-    <div class="photo-item">
-      <div class="photo-placeholder">
-        Your photo here
-      </div>
-    </div>
-
-  </div>
-
-</section>
 
 </main>
 
-<footer>
-  <p>Sophie & Draven · December 9, 2028 · Great Falls, Montana</p>
+<!-- WEDDING FOOTER -->
+
+<footer class="rsvp-footer">
+  <div class="rsvp-footer-inner">
+
+    <div class="rsvp-footer-monogram">
+      S <span>&</span> D
+    </div>
+
+    <div class="rsvp-footer-heart">♥</div>
+
+    <p class="rsvp-footer-date">
+      DECEMBER 9, 2028
+    </p>
+
+    <p class="rsvp-footer-location">
+      Great Falls, Montana
+    </p>
+
+    <a href="index.html" class="rsvp-footer-link">
+      Back to Our Wedding Website
+    </a>
+
+    <p class="rsvp-footer-bottom">
+      Made with love, for the people we love.
+    </p>
+
+  </div>
 </footer>
 
 </body>
