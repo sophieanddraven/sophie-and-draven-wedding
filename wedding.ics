@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sophie and Draven//Wedding//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sophie-draven-wedding-20280722@sophieanddraven.com
+DTSTAMP:20261230T190000Z
+DTSTART;VALUE=DATE:20280722
+DTEND;VALUE=DATE:20280723
+SUMMARY:Sophie & Draven's Wedding
+LOCATION:Great Falls\, Montana
+DESCRIPTION:Save the date! Ceremony and reception details to come.
+END:VEVENT
+END:VCALENDAR
