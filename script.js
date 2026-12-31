@@ -1,17 +1,17 @@
-(() => {
-  const menu=document.querySelector('.menu');
-  menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));menu.querySelector('span').textContent=open?'+':'−'});
-  const days=document.querySelector('#days');
-  if(days){
-    function countdown(){const now=new Date(); const dateParts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now);const date={};dateParts.forEach(p=>date[p.type]=p.value);days.textContent=Math.max(0,Math.round((Date.UTC(2028,6,22)-Date.UTC(+date.year,+date.month-1,+date.day))/86400000));}
-    countdown();setInterval(countdown,60000);
-  }
-  const images=[...document.querySelectorAll('.gallery-item img')],dialog=document.querySelector('#photo-dialog');
-  if(!dialog||!images.length)return;
-  let index=0;const big=document.querySelector('#big-photo'),caption=document.querySelector('#photo-caption'),count=document.querySelector('#photo-count');
-  function show(i){index=(i+images.length)%images.length;big.src=images[index].src;big.alt=images[index].alt;caption.textContent=images[index].alt;count.textContent=(index+1)+' / '+images.length}
-  images.forEach((img,i)=>img.parentElement.addEventListener('click',()=>{show(i);dialog.showModal()}));
-  document.querySelector('#close-photo').onclick=()=>dialog.close();document.querySelector('#prev-photo').onclick=()=>show(index-1);document.querySelector('#next-photo').onclick=()=>show(index+1);
-  dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)});
-  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-})();
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const menu=$('.menu'), nav=$('#nav');
+menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);menu.querySelector('span').textContent=open?'−':'+'});
+const closeMenu=()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('open');menu.querySelector('span').textContent='+'};
+nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus()}});
+const links=$$('nav a[href^="#"]'), sections=links.map(l=>document.querySelector(l.hash));let ticking=false;
+function updateScroll(){const y=window.scrollY,doc=document.documentElement;$('.scroll-progress').style.width=100*y/Math.max(1,doc.scrollHeight-innerHeight)+'%';let current=sections[0];for(const s of sections){if(s&&s.getBoundingClientRect().top<innerHeight*.32)current=s}if(y+innerHeight>=doc.scrollHeight-5)current=sections.at(-1);links.forEach(l=>l.classList.toggle('active',l.hash==='#'+current.id));links.forEach(l=>l.hash==='#'+current.id?l.setAttribute('aria-current','location'):l.removeAttribute('aria-current'));ticking=false}
+window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(updateScroll)}},{passive:true});window.addEventListener('resize',updateScroll);window.addEventListener('load',updateScroll);updateScroll();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');if(!reduced.matches&&'IntersectionObserver'in window){const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('arrived');observer.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(e=>observer.observe(e))}
+function count(){const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});$('#days').textContent=Math.max(0,Math.round((Date.UTC(2028,6,22)-Date.UTC(+today.year,+today.month-1,+today.day))/86400000))}count();setInterval(count,60000);
+const gallery=$('#gallery'), photos=$$('.gallery-item'),toggle=$('#gallery-toggle'),dialog=$('#photo-dialog'),big=$('#big-photo');let expanded=false,index=0,lastFocus;
+function applyGallery(){photos.forEach((b,i)=>b.hidden=!expanded&&i>=6);toggle.setAttribute('aria-expanded',String(expanded));toggle.innerHTML=expanded?'Show fewer photos <span aria-hidden="true">↑</span>':'View all '+photos.length+' engagement photos <span aria-hidden="true">↓</span>'}
+toggle.hidden=false;applyGallery();toggle.addEventListener('click',()=>{expanded=!expanded;applyGallery();if(!expanded)gallery.scrollIntoView({block:'nearest'})});
+function showPhoto(i){index=(i+photos.length)%photos.length;const img=photos[index].querySelector('img');big.src=img.src;big.alt=img.alt;$('#photo-count').textContent=(index+1)+' / '+photos.length;$('#photo-caption').textContent=img.alt}
+photos.forEach((b,i)=>b.addEventListener('click',()=>{lastFocus=b;showPhoto(i);dialog.showModal();$('#close-photo').focus()}));
+$('#close-photo').addEventListener('click',()=>dialog.close());$('#prev-photo').addEventListener('click',()=>showPhoto(index-1));$('#next-photo').addEventListener('click',()=>showPhoto(index+1));dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>lastFocus?.focus());dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();showPhoto(index-1)}if(e.key==='ArrowRight'){e.preventDefault();showPhoto(index+1)}});

@@ -1,28 +1,14 @@
 # Sophie & Draven — July 22, 2028
 
-Static multipage site. No build step, framework, or packages required.
+A static, continuous-scroll wedding website with no build step or framework.
 
 ## Preview and publish
-Open index.html locally. For a full browser test, use a local web server from this directory (e.g. python3 -m http.server 8000).
-In your existing GitHub Pages repository, make a backup branch before updating. Copy all contents of this folder into the repository root (not inside another folder), preserving CNAME and .nojekyll. Keep GitHub Pages set to main / root; commit once and wait for the newest Pages deployment to turn green. Do not remove or recreate the custom domain if DNS is already verified.
 
-## Pages
-index.html — animated disco save the date with calendar file and countdown
-story.html — relationship and proposal
-details.html — date, tentative venue, schedule and FAQs
-travel.html — airport, accommodations, places to eat and visit
-photos.html — all 16 compressed engagement photos and lightbox
-registry.html — original two fund links
-rsvp.html — original Google Form embedded with separate direct-link fallback
+Open index.html locally, or run python3 -m http.server 8000 from this directory.
+When the design is approved, back up the existing GitHub repository. Extract the ZIP contents directly into the root of the existing repository, not into a nested folder. Preserve CNAME and .nojekyll. Replace the matching site files and add the assets. Leave unrelated repository files alone. GitHub Pages should remain set to Deploy from a branch, main, / (root). Commit once, wait for the newest Pages deployment to succeed, and verify the live site. Do not remove or recreate the already verified custom domain.
 
-Venue, schedule times, attire and RSVP deadline intentionally not specified; update once confirmed. Both original funds link to the same Venmo account. Check these links and Google Form settings before sending invitations. All original engagement photos are retained. Palette is an approximate web interpretation of Birdy Grey Raspberry, Cactus, Apricot, Bon Bon Pink, Bluebell and sunflower yellow, rather than official exact dye values. The motion is silent, pauseable, and respects reduced-motion preferences.
+## Contents
 
-Font licenses are included in assets. No generated images are used.
+The homepage contains Save the Date, Our Story, Montana, Wedding Details, Travel, Photos, Registry, and RSVP sections. The former page URLs redirect to their relevant sections. All 16 engagement photographs and 14 personal Montana photographs are included. The original Google Form RSVP (with direct-link fallback) and registry links are retained. Venue, precise schedule, attire, and RSVP deadline remain tentative until confirmed. Verify the external form and registry links before inviting guests; no test RSVP has been submitted.
 
-## Editorial redesign (v4)
-The visual design uses Bodoni Moda and DM Sans, warm cream with raspberry typography, the six wedding colors, actual engagement photography, and a silent disco film. The story now includes Sophie's account of the proposal at Showdown Montana. The preview and publish-ready site share the same content. All seven pages, all 16 photos, the original RSVP form and registry links are preserved.
-
-## Image credits
-Disco video: “A spinning disco ball” by KoolShooters, Pexels (https://www.pexels.com/video/a-spinning-disco-ball-7683166/).
-Summer flowers: “Vibrant Wildflower Bouquet in Sunlight” by Natalia Sevruk, Pexels (https://www.pexels.com/photo/vibrant-wildflower-bouquet-in-sunlight-38973935/). This photo is summer inspiration, not an actual wedding or venue image.
-Both are used under the Pexels license (https://www.pexels.com/license/). Engagement photos provided by Sophie.
+The palette is an approximate digital interpretation of Raspberry, Cactus, Apricot, Bon Bon Pink, Bluebell, and sunflower yellow. All photography was provided by Sophie. Original code-drawn illustrations and the silent animated disco ball are decorative and not photographs. Motion respects reduced-motion preferences and can be paused. Font licenses are included. No generated or stock photography is used.
