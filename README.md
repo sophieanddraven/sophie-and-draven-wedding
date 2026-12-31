@@ -19,5 +19,10 @@ Venue, schedule times, attire and RSVP deadline intentionally not specified; upd
 
 Font licenses are included in assets. No generated images are used.
 
-## Disco save-the-date revision
-The homepage uses real footage instead of a drawn/animated disco ball. Video: “A spinning disco ball” by KoolShooters, Pexels (https://www.pexels.com/video/a-spinning-disco-ball-7683166/), free to use under the Pexels license (https://www.pexels.com/license/). The clip is compressed, silent, styled with CSS, continuously looped, and has a static poster plus pause button and reduced-motion support. The rest of the site is unchanged.
+## Editorial redesign (v4)
+The visual design uses Bodoni Moda and DM Sans, warm cream with raspberry typography, the six wedding colors, actual engagement photography, and a silent disco film. The story now includes Sophie's account of the proposal at Showdown Montana. The preview and publish-ready site share the same content. All seven pages, all 16 photos, the original RSVP form and registry links are preserved.
+
+## Image credits
+Disco video: “A spinning disco ball” by KoolShooters, Pexels (https://www.pexels.com/video/a-spinning-disco-ball-7683166/).
+Summer flowers: “Vibrant Wildflower Bouquet in Sunlight” by Natalia Sevruk, Pexels (https://www.pexels.com/photo/vibrant-wildflower-bouquet-in-sunlight-38973935/). This photo is summer inspiration, not an actual wedding or venue image.
+Both are used under the Pexels license (https://www.pexels.com/license/). Engagement photos provided by Sophie.
