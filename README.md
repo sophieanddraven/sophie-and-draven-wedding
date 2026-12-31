@@ -1,25 +1,23 @@
-# Sophie & Draven — Montana wildflower disco wedding
+# Sophie & Draven — July 22, 2028
 
-This is an original, responsive static website draft for July 22, 2028. It runs without dependencies or a backend.
+Static multipage site. No build step, framework, or packages required.
 
-## Preview
-Open index.html. The old standalone pages are retained as compatibility redirects to the relevant sections.
+## Preview and publish
+Open index.html locally. For a full browser test, use a local web server from this directory (e.g. python3 -m http.server 8000).
+In your existing GitHub Pages repository, make a backup branch before updating. Copy all contents of this folder into the repository root (not inside another folder), preserving CNAME and .nojekyll. Keep GitHub Pages set to main / root; commit once and wait for the newest Pages deployment to turn green. Do not remove or recreate the custom domain if DNS is already verified.
 
-## Deploy to existing GitHub Pages
-1. Back up your current repository (commit it or make a branch).
-2. Copy the contents of this folder into the current publishing directory, keeping the site's existing CNAME file, Git settings, and any deployment configuration.
-3. Open the site through a local server and review it, then commit and push through your usual GitHub Desktop workflow.
-4. Confirm the live domain renders the correct date and that phone navigation and existing links work.
+## Pages
+index.html — animated disco save the date with calendar file and countdown
+story.html — relationship and proposal
+details.html — date, tentative venue, schedule and FAQs
+travel.html — airport, accommodations, places to eat and visit
+photos.html — all 16 compressed engagement photos and lightbox
+registry.html — original two fund links
+rsvp.html — original Google Form embedded with separate direct-link fallback
 
-## Decisions to finalize
-- Review your real engagement photos and the labeled summer wedding inspiration imagery; the summer illustration and decor photograph are generated mood artwork, not photographs of the actual venue.
-- Confirm the venue, schedule, accommodations and dress code.
-- Confirm both existing Venmo fund links.
-- Add the RSVP provider/form link when formal wedding RSVPs open.
-- Add wedding party introductions if desired.
+Venue, schedule times, attire and RSVP deadline intentionally not specified; update once confirmed. Both original funds link to the same Venmo account. Check these links and Google Form settings before sending invitations. All original engagement photos are retained. Palette is an approximate web interpretation of Birdy Grey Raspberry, Cactus, Apricot, Bon Bon Pink, Bluebell and sunflower yellow, rather than official exact dye values. The motion is silent, pauseable, and respects reduced-motion preferences.
 
-Countdown: midnight Montana time on July 22, 2028 (not a ceremony time).
-Font licenses are included under assets.
+Font licenses are included in assets. No generated images are used.
 
-## Engagement photography update
-The hero now features the couple's real engagement photograph, and an engagement gallery includes all 16 supplied photos with a keyboard-accessible full-size viewer. Website copies were resized/compressed and stripped of metadata for faster loading; the originals remain unchanged. The generated summer wedding inspiration image is clearly labeled and used in the wedding section.
+## Disco save-the-date revision
+The homepage uses real footage instead of a drawn/animated disco ball. Video: “A spinning disco ball” by KoolShooters, Pexels (https://www.pexels.com/video/a-spinning-disco-ball-7683166/), free to use under the Pexels license (https://www.pexels.com/license/). The clip is compressed, silent, styled with CSS, continuously looped, and has a static poster plus pause button and reduced-motion support. The rest of the site is unchanged.
